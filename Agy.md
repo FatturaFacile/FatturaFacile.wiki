@@ -1,0 +1,2 @@
+# Update Wiki 
+`Review and update the existing documentation inside the 'wiki/' directory against the current state of the workspace repositories (desktop, mobile, web-api, web-frontend, website, FatturaFacile core). Identify any new features, dependency updates, architectural refinements, or workflow changes across modules. Update the corresponding Markdown files (Home.md, Architecture.md, Ecosystem.md, Workflows-And-CI-CD.md, Contributing.md) in English, keeping existing custom sections intact while ensuring accuracy, clean formatting, and consistent cross-references.`
