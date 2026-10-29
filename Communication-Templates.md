@@ -43,8 +43,7 @@ Mi farebbe piacere conoscere la Sua opinione sul potenziale formativo di questa 
 
 La ringrazio per l'attenzione e Le auguro buon lavoro.
 
-Cordiali saluti,  
-Davide Nava
+Cordiali saluti 
 
 ---
 
@@ -60,5 +59,4 @@ Le lascio un breve riscontro per verificare se ha avuto modo di visionare la pre
 
 Resto volentieri a disposizione qualora desiderasse maggiori dettagli o approfondire una collaborazione.
 
-Un cordiale saluto,  
-Davide Nava
+Un cordiale saluto
