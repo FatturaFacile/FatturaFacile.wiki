@@ -1,14 +1,14 @@
-# Template di Comunicazione – Outreach Scuole e Università
+# Template di Comunicazione – Outreach Scuole, Università e Community
 
-Questo documento raccoglie i modelli di comunicazione standard da utilizzare per presentare l'iniziativa **FatturaFacile** a docenti, dirigenti scolastici e istituti accademici/professionali.
+Questo documento raccoglie i modelli di comunicazione standard da utilizzare per presentare l'iniziativa **FatturaFacile** a docenti, dirigenti scolastici, istituti accademici/professionali e contatti professionali su LinkedIn.
 
 ---
 
 ## 1. Linee Guida per l'Invio
 
-- **Personalizzazione**: Adatta sempre l'intestazione (`Gentile Professore/Prof.ssa [Cognome]`) e menziona, se noti, specifici indirizzi di studio o corsi attivi nell'istituto.
-- **Canale**: Email istituzionale del docente o dell'ufficio stage/PCTO/orientamento.
-- **Follow-up**: Se non ricevi riscontro dopo 7-10 giorni lavorativi, invia un breve promemoria cortese.
+- **Personalizzazione**: Adatta sempre l'intestazione (`Gentile Professore/Prof.ssa [Cognome]` o `Ciao [Nome]`) e menziona, se noti, specifici indirizzi di studio, corsi o interessi tecnici del destinatario.
+- **Canale**: Email istituzionale per docenti e uffici stage/PCTO; messaggistica diretta (DM) per LinkedIn.
+- **Follow-up**: Se non ricevi riscontro dopo 7-10 giorni lavorativi (specialmente via email), invia un breve promemoria cortese.
 
 ---
 
@@ -43,13 +43,39 @@ Mi farebbe piacere conoscere la Sua opinione sul potenziale formativo di questa 
 
 La ringrazio per l'attenzione e Le auguro buon lavoro.
 
-Cordiali saluti 
+Cordiali saluti  
 
 ---
 
-## 3. Varianti e Follow-up
+## 3. Template: Chat LinkedIn (Messaggio Diretto / Outreach Community)
 
-### Promemoria / Follow-up breve (dopo 7-10 giorni)
+**Contesto d'uso:** Primo contatto o messaggio a connessioni LinkedIn (sviluppatori, studenti, junior o appassionati open source).
+
+**Testo:**
+
+Ciao! 👋 Spero tutto bene.
+
+Abbiamo da poco avviato con il team FatturaFacile un progetto open source no-profit (licenza MIT), pensato per gestire la fatturazione tra Italia (SDI) e Svizzera (QR-Bill) 🇨🇭🇮🇹.
+
+Il software è e resterà completamente gratuito: nasce per supportare chi avvia una nuova attività senza dover sostenere subito costi di licenza o impazzire con fogli Excel, oltre che per associazioni e realtà no-profit. In più, vuole essere una palestra reale e una community dove studenti e junior possono fare esperienza su un’architettura concreta, arricchendo il proprio portfolio.
+
+Lo stiamo portando avanti come progetto collaborativo e interamente volontario (non retribuito), con uno stack multipiattaforma (.NET, Laravel, Angular e Flutter).
+
+Stiamo allargando il gruppo a sviluppatori e appassionati che abbiano voglia di dare un contributo spontaneo, fare rete o anche solo confrontarsi su scelte tecniche e codice.
+
+Se l'iniziativa ti incuriosisce:
+- **Repository:** https://github.com/FatturaFacile
+- **Gruppo Telegram:** https://t.me/Fattura_Facile
+
+Zero impegni: dacci un'occhiata se ti va, ci farebbe molto piacere sapere cosa ne pensi!
+
+Buona giornata!
+
+---
+
+## 4. Varianti e Follow-up
+
+### Promemoria / Follow-up breve via Email (dopo 7-10 giorni)
 
 **Oggetto:** R: Opportunità formativa no-profit e open source per studenti: Progetto FatturaFacile
 
