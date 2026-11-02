@@ -132,3 +132,5 @@ flowchart TD
 * [Home Overview](file:///C:/dev/fattura-facile/wiki/Home.md)
 * [System Architecture](file:///C:/dev/fattura-facile/wiki/Architecture.md)
 * [Contributing Guidelines](file:///C:/dev/fattura-facile/wiki/Contributing.md)
+
+> Current configuration (environments, pipelines, images, secrets, server): see [Configuration & Environments](Configuration-And-Environments).

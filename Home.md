@@ -15,6 +15,7 @@ This wiki provides high-level architectural blueprints, module breakdowns, devel
 | **03. Ecosystem & Repositories** | [Ecosystem](file:///C:/dev/fattura-facile/wiki/Ecosystem.md) | In-depth breakdown of `desktop`, `mobile`, `web-api`, `web-frontend`, `website`, and `FatturaFacile` core. |
 | **04. Workflows & CI/CD** | [Workflows-And-CI-CD](file:///C:/dev/fattura-facile/wiki/Workflows-And-CI-CD.md) | Branching models, Git workflows, PR review gates, automated test execution, and deployment pipelines. |
 | **05. Contribution Guidelines** | [Contributing](file:///C:/dev/fattura-facile/wiki/Contributing.md) | Engineering standards, issue filing protocols, PR submission checklists, and community norms. |
+| **06. Configuration & Environments** | [Configuration-And-Environments](Configuration-And-Environments) | Environments (prod/demo, dev, local), release by tags, pipelines, images, secret names, server layout. |
 
 ---
 
