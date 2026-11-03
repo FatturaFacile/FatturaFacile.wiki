@@ -14,6 +14,7 @@ images, secrets (names only) and server layout. Keep this page in sync whenever 
 | :--- | :--- | :--- | :--- | :--- |
 | **Production / Demo** | tag `vX.Y.Z` on `main` | https://demo.fatturafacile.eu (GitHub Pages, `production` build, `demoMode`) | https://api.fatturafacile.eu | PostgreSQL `erp_postgres`, kept across deploys (migrations only) |
 | **Dev** | every push to `dev` | https://dev.fatturafacile.eu | https://dev-api.fatturafacile.eu (also same-origin under `dev.fatturafacile.eu/api/v1`) | own PostgreSQL `ffdev_postgres`, kept across deploys |
+| **Inglorious** (preview) | every push to `main` of `web-frontend-inglorious` | https://inglorious.fatturafacile.eu (Vite build, served by the dev stack) | dev API, same-origin under `/api/v1` | dev database |
 | **Local** | any branch | `pnpm start` / `pnpm run start:local` (proxy to `localhost:8000`) | `php artisan serve` or Sail | SQLite or PostgreSQL |
 
 Demo data: the production API runs with `DEMO_RESET_ENABLED=true`, so the scheduler runs `demo:reset` every 30 minutes
@@ -73,6 +74,13 @@ Production deploy (over SSH, in the app directory on the VPS): pull `app`, `queu
 | `deploy.yml` — *Deploy to Pages & Release Assets* | release published, manual | CI → image `ghcr.io/fatturafacile/web-frontend` + `docker.io/fatturafacile/web` (`X.Y.Z` + `latest`, nginx SPA from `Dockerfile` + `docker/nginx.conf`) → release archives → GitHub Pages (`demo.fatturafacile.eu`) |
 | `auto-merge.yml` | `pull_request_target` | Dependabot auto-merge |
 
+### `web-frontend-inglorious` (Inglorious, Vite, pnpm)
+
+| Workflow | Trigger | What it does |
+| :--- | :--- | :--- |
+| `deploy.yml` | push on `main`, manual | lint, typecheck, tests, `pnpm build` → upload to the dev stack (`~/fatturafacile-dev/inglorious`) |
+| `auto-merge.yml` | `pull_request_target` | Dependabot auto-merge |
+
 ### Shared (`FatturaFacile` central repository)
 
 Reusable workflows that the other repositories can call: `reusable-telegram.yml`, `reusable-qodana.yml`,
@@ -107,6 +115,7 @@ Reusable workflows that the other repositories can call: `reusable-telegram.yml`
 | Repository secrets | `SONAR_TOKEN`, `QODANA_TOKEN`, `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID` | Analysis and notifications |
 | Environment `prod` (web-api) | `SERVER_HOST`, `SERVER_USER`, `SERVER_SSH_KEY`, `SERVER_PORT` | Production deploy over SSH. Required reviewers: any one maintainer approves. Deployment tags: `v*.*.*` only |
 | Environment `dev` (web-api, web-frontend) | `DEV_SSH_HOST`, `DEV_SSH_USER`, `DEV_SSH_KEY`, `DEV_SSH_KNOWN_HOSTS` | Dev deploy over SSH with a CI-only key. Deployment branch: `dev` only |
+| Environment `inglorious` (web-frontend-inglorious) | `DEPLOY_SSH_HOST`, `DEPLOY_SSH_USER`, `DEPLOY_SSH_KEY`, `DEPLOY_SSH_KNOWN_HOSTS` | Deploy over SSH; the key is restricted on the server to `deploy/server-deploy.sh` (replaces the site files only). Deployment branch: `main` only |
 | Server `.env` | see `deploy/dev/env.example` (dev) | Application settings (`APP_KEY`, DB password, …) — file mode `600`, never committed |
 
 `GITHUB_TOKEN` is used to push to GHCR and to let the server pull images during a deploy.
@@ -127,8 +136,8 @@ Production and dev run on the same VPS, fully isolated from each other.
   Manual redeploy: `cd ~/fatturafacile-dev && ./deploy.sh` (optionally `API_TAG=sha-xxxxxxx`).
 - Dev uses database drivers for cache, sessions and queue (the image has no `phpredis`).
 - **TLS**: Let's Encrypt via `erp_certbot`. The dev certificate covers `dev.fatturafacile.eu` and
-  `dev-api.fatturafacile.eu`; the vhost is `deploy/dev/edge-dev.conf`, installed in the production nginx `conf.d` as `dev.conf`.
-- **DNS**: `api`, `dev`, `dev-api` point to the VPS; `demo` points to GitHub Pages.
+  `dev-api.fatturafacile.eu`, a second one covers `inglorious.fatturafacile.eu`; the vhost is `deploy/dev/edge-dev.conf`, installed in the production nginx `conf.d` as `dev.conf`.
+- **DNS**: `api`, `dev`, `dev-api`, `inglorious` point to the VPS; `demo` points to GitHub Pages.
 
 ---
 
