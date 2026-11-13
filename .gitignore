@@ -1,0 +1,5 @@
+
+# AI tools: local state and scratch files
+.claude/worktrees/
+.sandbox/
+*.tmp
