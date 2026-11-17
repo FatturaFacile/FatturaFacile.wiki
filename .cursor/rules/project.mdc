@@ -1,0 +1,9 @@
+---
+description: Project rules and guidelines
+globs: *
+alwaysApply: true
+---
+# Cursor Project Rules
+
+Refer to the single source of truth:
+@AGENTS.md

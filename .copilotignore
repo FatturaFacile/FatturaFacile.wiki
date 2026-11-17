@@ -1,30 +1,66 @@
-# Ignore list shared by every AI tool of this repository (gitignore syntax).
-# Copy of: .aiignore .claudeignore .agyignore .copilotignore. Keep them identical.
+# Universal Ignore Patterns for AI Indexing & Context
+# Shared across: .aiignore, .agyignore, .claudeignore, .copilotignore
 
-# Secrets and local data (never read)
+# VCS, system, and temporary files
+.git/
+*.log
+logs/
+
+# Secrets, environment files, and credentials
 .env
 .env.*
+!.env.example
 auth.json
 certs/
 *.pem
 *.key
 *.pfx
+
+# Local databases and caches
 *.sqlite
+*.sqlite3
 *.sqlite-wal
 *.sqlite-shm
-*.log
-logs/
-coverage/
+
+# IDE, editor, and OS files
 .idea/
 .vs/
+.vscode/
+.DS_Store
+Thumbs.db
 
-# Generated and minified files (token sinks)
+# Test and coverage artifacts
+coverage/
+build/
+dist/
+TestResults/
+
+# Node / Web artifacts (if present in sub-tools)
+node_modules/
+.angular/
+.nx/
+
+# PHP / Composer artifacts (if present)
+vendor/
+
+# .NET artifacts (if present)
+bin/
+obj/
+packages/
+
+# Dart / Flutter artifacts (if present)
+.dart_tool/
+.pub-cache/
+
+# Large binary / media files
 *.min.js
 *.min.css
 *.map
 *.pdf
 *.zip
+*.tar.gz
 *.psd
 *.ai
 *.fig
 *.mp4
+*.exe
