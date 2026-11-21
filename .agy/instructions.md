@@ -1,7 +1,4 @@
-# Agent rules
-
-Read, in this order, before planning or editing:
-1. `.ai/rules/index.md` and every rule file it maps to your paths (always `.ai/rules/project.md`)
-
-Project: GitHub wiki (Markdown pages, flat structure).
-Write all code, comments and documentation in English.
+# Antigravity Instructions
+Follow [AGENTS.md](../AGENTS.md) as the single source of truth.
+- Tool override: obey `.antigravity/settings.json` deny list and `.agyignore`.
+- Integrate only on `dev`; never target `main`/`master` or open PRs.
