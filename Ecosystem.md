@@ -20,7 +20,7 @@ graph LR
     end
 
     subgraph Backend ["Backend & APIs"]
-        WA[web-api<br/><i>Laravel 11+ / Filament Cloud API</i>]
+        WA[web-api<br/><i>PHP / Filament Cloud API</i>]
     end
 
     FF -.->|Enforces Standards| DT
@@ -58,7 +58,7 @@ graph LR
 ## 2. `web-api` — Enterprise Cloud API & Backoffice
 
 * **Path**: `/web-api`
-* **Technology Stack**: PHP 8.3 / 8.5, Laravel 11+ / 12+, Filament Admin Panel, SQLite / PostgreSQL / MySQL.
+* **Technology Stack**: PHP 8.3 / 8.5, Filament Admin Panel, SQLite / PostgreSQL / MySQL.
 * **Architecture**: Multi-tenant RESTful API and backoffice administration:
   - Global tenant scoping (`TenantScope` via `BelongsToTenant` trait).
   - Cross-border fiscal engine:
@@ -133,7 +133,7 @@ graph LR
 | Repository | Primary Language | Framework | Target Runtime | Offline-First | Multi-Tenant | Primary Use Case |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
 | **`desktop`** | C# 13 | .NET 11, WPF | Windows 10/11 | ✅ Yes (SQLite) | ✅ Yes | Heavy ERP, high volume, local hardware, USB portability. |
-| **`web-api`** | PHP 8.3/8.5 | Laravel 11/12 | Linux / Cloud / Docker | ❌ No | ✅ Yes | Central cloud backend, multi-tenant API, queues. |
+| **`web-api`** | PHP 8.3/8.5 | PHP REST API | Linux / Cloud / Docker | ❌ No | ✅ Yes | Central cloud backend, multi-tenant API, queues. |
 | **`web-frontend`** | TypeScript | Angular 22 | Browser / Cloud | ✅ Demo Mode | ✅ Yes | Multi-user cloud web ERP client. |
 | **`mobile`** | Dart | Flutter 3.x | iOS & Android | ✅ Yes (Local Cache) | ✅ Yes | Mobile field operations, quick billing, rapportini. |
 | **`website`** | TypeScript / JS | Astro / Tailwind | Static Web / CDN | ✅ Yes (PWA/Static) | ❌ N/A | Public marketing, showcase, and documentation. |

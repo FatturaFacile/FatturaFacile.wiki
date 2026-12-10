@@ -48,7 +48,7 @@ flowchart LR
 
 ## ⚙️ Pipelines per repository
 
-### `web-api` (Laravel, PHP 8.5)
+### `web-api` (PHP 8.5)
 
 | Workflow | Trigger | What it does |
 | :--- | :--- | :--- |

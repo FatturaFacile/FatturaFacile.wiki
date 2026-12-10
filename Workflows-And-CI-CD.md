@@ -1,6 +1,6 @@
 # Development Workflows & CI/CD Pipelines
 
-To maintain enterprise-grade software reliability across heterogeneous codebases (.NET 11, PHP/Laravel, Angular, Flutter, Astro), **FatturaFacile** enforces standardized Git workflows, automated quality gates, and automated deployment pipelines.
+To maintain enterprise-grade software reliability across heterogeneous codebases (.NET 11, PHP, Angular, Flutter, Astro), **FatturaFacile** enforces standardized Git workflows, automated quality gates, and automated deployment pipelines.
 
 ---
 
@@ -75,7 +75,7 @@ flowchart TD
    - `mobile`: `flutter test` passing with clean widget and unit tests.
 3. **Static Analysis & Code Quality**:
    - Roslynator & `.editorconfig` rules enforced in .NET solutions.
-   - PHPStan (Level 8+) and Laravel Pint styling in `web-api`.
+   - PHPStan (Level 8+) and Pint styling in `web-api`.
    - ESLint and Prettier compliance in frontend and website repos.
    - JetBrains **Qodana** and **SonarCloud** quality analysis gates.
 4. **Dependency Auditing**: Dependabot security scans must report zero high/critical vulnerabilities.
@@ -95,7 +95,7 @@ flowchart TD
   6. Execute JetBrains Qodana and SonarCloud analysis.
   7. On version tags: Build self-contained single-file executables, generate InnoSetup installer artifacts, and publish to GitHub Releases.
 
-### 2. `web-api` (Laravel / PHP)
+### 2. `web-api` (PHP)
 * **Trigger**: Push to `main` or pull request affecting `/web-api/**`.
 * **Workflow Steps**:
   1. Provision PHP 8.3 / 8.5 with required extensions (`bcmath`, `curl`, `mbstring`, `pdo_sqlite`, `xml`).

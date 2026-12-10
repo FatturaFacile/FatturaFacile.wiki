@@ -31,7 +31,7 @@ graph TD
 
     subgraph PresentationLayer ["Presentation & API Layer"]
         WPF[WPF Shell & DevExpress Modules]
-        API[Laravel REST API Controllers]
+        API[PHP REST API Controllers]
         ANG[Angular 22 Client Views & Signals]
         FLT[Flutter Mobile Widgets]
     end
@@ -46,11 +46,11 @@ graph TD
 * **Domain Layer**: The innermost nucleus of the system. Contains core enterprise business logic, rich entities, invariants, and Value Objects. Completely devoid of frameworks, UI references, or external IO libraries.
 * **Application Layer**: Contains application-specific business rules, command/query handlers, DTO definitions, and interface contracts. It coordinates domain operations without direct knowledge of storage mechanisms.
 * **Infrastructure Layer**: Implements technical details: EF Core / Eloquent database persistence, external banking integrations (ISO 20022 `pain.001`, `camt.053`), file storage, PDF generation, and mail services.
-* **Presentation Layer**: UI hosts and endpoints (WPF desktop, Angular frontend, Flutter mobile, Laravel HTTP controllers) translating user gestures and network requests into application commands.
+* **Presentation Layer**: UI hosts and endpoints (WPF desktop, Angular frontend, Flutter mobile, PHP HTTP controllers) translating user gestures and network requests into application commands.
 
 ### 2. CQRS (Command Query Responsibility Segregation)
 Read and write paths are decoupled to enforce predictable state transitions and enable high-speed data querying:
-* **Commands**: Represent intent to alter state (`CreateInvoiceCommand`, `RecordTimeAttendanceCommand`). Dispatched via strict mediator pipelines; executed within atomic database transactions with validation rules (FluentValidation / Laravel FormRequests).
+* **Commands**: Represent intent to alter state (`CreateInvoiceCommand`, `RecordTimeAttendanceCommand`). Dispatched via strict mediator pipelines; executed within atomic database transactions with validation rules (FluentValidation / PHP form requests).
 * **Queries**: Specialized queries returning tailor-made DTOs or projections (`GetClientLedgerSummaryQuery`, `GetSwissQrBillViewQuery`) bypassing aggregate overhead for fast read performance.
 
 ### 3. SOLID & Domain-Driven Design (DDD)
@@ -103,7 +103,7 @@ The architecture enforces strict data isolation between companies and cross-bord
 
 1. **Database-Level Query Scoping**:
    - In **.NET / EF Core (Desktop)**: Entity configurations leverage `HasQueryFilter(e => e.TenantId == _currentTenantId)`.
-   - In **Laravel (Web API)**: Global scope `TenantScope` applied automatically via the `BelongsToTenant` trait.
+   - In the **Web API (PHP)**: Global scope `TenantScope` applied automatically via the `BelongsToTenant` trait.
 2. **Context Resolution**:
    - Web API resolves tenancy through the `X-Tenant-ID` header combined with authenticated user access token grants.
    - Desktop application manages tenant context via `IUserStateService` tied to local session settings.
@@ -119,7 +119,7 @@ sequenceDiagram
     autonumber
     actor User as Field Worker
     participant Mobile as Mobile / Desktop App
-    participant WebAPI as Web API (Laravel)
+    participant WebAPI as Web API (PHP)
     participant DB as Cloud DB (PostgreSQL)
     participant Worker as Background Queue / Jobs
     participant Bank as Banking / SDI External Systems
@@ -140,7 +140,7 @@ sequenceDiagram
     end
 ```
 
-* **Client to API**: RESTful JSON endpoints secured via Bearer tokens (Laravel Sanctum). Every request enforces tenant context and role permissions.
+* **Client to API**: RESTful JSON endpoints secured via Bearer tokens (Sanctum). Every request enforces tenant context and role permissions.
 * **Offline-First Synchronization**: Desktop and Mobile modules operate autonomously against local SQLite storage, synchronizing with the central API when network connectivity is established.
 * **Asynchronous Jobs**: Heavy operations (XML schema validation, PDF generation, mass ISO 20022 parsing, external notification webhooks) are offloaded to asynchronous background queues.
 
