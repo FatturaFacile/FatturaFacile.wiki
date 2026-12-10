@@ -28,15 +28,13 @@ FatturaFacile consists of modular repositories that can be cloned and worked on 
   ```
 
 ### 2. Working on Web API (`/web-api`)
-* **Requirements**: PHP 8.3 or 8.5+, Composer 2.x, SQLite / MySQL.
+* **Requirements**: .NET 11 SDK; SQLite (default in development) or PostgreSQL.
 * **Commands**:
   ```bash
   cd web-api
-  composer install
-  cp .env.example .env
-  php artisan key:generate
-  php artisan migrate:fresh --seed
-  php artisan test
+  dotnet build FatturaFacile.Api.slnx
+  dotnet run --project src/FatturaFacile.Api
+  dotnet test FatturaFacile.Api.slnx
   ```
 
 ### 3. Working on Web Frontend (`/web-frontend`)
@@ -75,7 +73,7 @@ Before submitting a new issue, please verify that it has not already been opened
 
 ### Bug Reports Must Include:
 1. **Target Component**: Specify the repository (`desktop`, `web-api`, `web-frontend`, `mobile`, `website`).
-2. **Environment**: Operating System, framework runtime (.NET version, PHP version, browser, device).
+2. **Environment**: Operating System, framework runtime (.NET version, SDK version, browser, device).
 3. **Jurisdiction Affected**: IT (FatturaPA / SDI / D.Lgs. 66/2003) or CH (QR-Bill / SCOR / ArG OLL 1).
 4. **Steps to Reproduce**: Minimal step-by-step instructions.
 5. **Observed vs. Expected Behavior**: Detailed description and screenshots or logs.
@@ -109,7 +107,7 @@ flowchart LR
    - Any modifications to fiscal algorithms (e.g. Swiss QR-Bill SCOR Modulo 10, Italian Partita IVA Luhn, 0.05 CHF cash rounding) **must** include accompanying unit tests covering edge cases.
 3. **Run Pre-Commit Checks**:
    - Ensure all automated tests pass locally.
-   - Ensure formatting rules match `.editorconfig`, Pint (PHP), or Dart analysis guidelines.
+   - Ensure formatting rules match `.editorconfig`, Dart analysis guidelines.
 4. **Submit Pull Request**:
    - Use a clear, conventional commit title (e.g., `feat(sales): add XML validation for SDI 1.2.2`).
    - Fill out the PR template describing the problem solved, the chosen architectural approach, and testing evidence.

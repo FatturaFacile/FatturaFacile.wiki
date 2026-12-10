@@ -8,6 +8,8 @@ images, secrets (names only) and server layout. Keep this page in sync whenever 
 
 ---
 
+> The `web-api` repository is now an ASP.NET Core (.NET 11) solution. The deployed environments described on this page still run the legacy PHP backend: backend commands and settings below refer to it unless stated otherwise.
+
 ## 🌍 Environments
 
 | Environment | Branch / trigger | Frontend | API | Database |
@@ -15,7 +17,7 @@ images, secrets (names only) and server layout. Keep this page in sync whenever 
 | **Production / Demo** | tag `vX.Y.Z` on `main` | https://demo.fatturafacile.eu (GitHub Pages, `production` build, `demoMode`) | https://api.fatturafacile.eu | PostgreSQL `erp_postgres`, kept across deploys (migrations only) |
 | **Dev** | every push to `dev` | https://dev.fatturafacile.eu | https://dev-api.fatturafacile.eu (also same-origin under `dev.fatturafacile.eu/api/v1`) | own PostgreSQL `ffdev_postgres`, kept across deploys |
 | **Inglorious** (preview) | every push to `main` of `web-frontend-inglorious` | https://inglorious.fatturafacile.eu (Vite build, served by the dev stack) | dev API, same-origin under `/api/v1` | dev database |
-| **Local** | any branch | `pnpm start` / `pnpm run start:local` (proxy to `localhost:8000`) | `php artisan serve` or Sail | SQLite or PostgreSQL |
+| **Local** | any branch | `pnpm start` / `pnpm run start:local` (proxy to `localhost:8000`) | `dotnet run --project src/FatturaFacile.Api` | SQLite or PostgreSQL |
 
 Demo data: the production API runs with `DEMO_RESET_ENABLED=true`, so the scheduler runs `demo:reset` every 30 minutes
 (empties storage disks, `migrate:fresh`, full `erp:bootstrap` with demo data). The login page of the demo build is
@@ -48,7 +50,7 @@ flowchart LR
 
 ## ⚙️ Pipelines per repository
 
-### `web-api` (PHP 8.5)
+### `web-api` (deployed legacy PHP backend)
 
 | Workflow | Trigger | What it does |
 | :--- | :--- | :--- |

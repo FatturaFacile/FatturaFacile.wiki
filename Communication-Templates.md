@@ -30,7 +30,7 @@ Il nostro obiettivo primario è rendere il progetto una palestra interdisciplina
 
 - **Economia, Contabilità e Amministrazione:** analisi dei flussi contabili, bilanci, logiche di payroll e gestione amministrativa applicate a un software reale.
 - **Marketing e Comunicazione:** posizionamento del progetto, content creation, social media management, documentazione utente e divulgazione della cultura open source.
-- **Informatica e Sviluppo Software:** progettazione su un'architettura moderna e multipiattaforma (.NET, PHP, Angular e Flutter), apprendimento delle best practice di programmazione, Clean Code e versionamento collaborativo con Git/GitHub.
+- **Informatica e Sviluppo Software:** progettazione su un'architettura moderna e multipiattaforma (.NET, Angular e Flutter), apprendimento delle best practice di programmazione, Clean Code e versionamento collaborativo con Git/GitHub.
 
 Tutte le attività vengono svolte su base rigorosamente volontaria e non retribuita, in un clima di mentoring e condivisione continua delle competenze, senza alcun vincolo di presenza o fine commerciale. Per gli allievi rappresenta un'opportunità tangibile per arricchire il proprio curriculum, lavorare in team multidisciplinari e costruire un portfolio verificabile.
 
@@ -59,7 +59,7 @@ Abbiamo da poco avviato con il team FatturaFacile un progetto open source no-pro
 
 Il software è e resterà completamente gratuito: nasce per supportare chi avvia una nuova attività senza dover sostenere subito costi di licenza o impazzire con fogli Excel, oltre che per associazioni e realtà no-profit. In più, vuole essere una palestra reale e una community dove studenti e junior possono fare esperienza su un’architettura concreta, arricchendo il proprio portfolio.
 
-Lo stiamo portando avanti come progetto collaborativo e interamente volontario (non retribuito), con uno stack multipiattaforma (.NET, PHP, Angular e Flutter).
+Lo stiamo portando avanti come progetto collaborativo e interamente volontario (non retribuito), con uno stack multipiattaforma (.NET, Angular e Flutter).
 
 Stiamo allargando il gruppo a sviluppatori e appassionati che abbiano voglia di dare un contributo spontaneo, fare rete o anche solo confrontarsi su scelte tecniche e codice.
 
