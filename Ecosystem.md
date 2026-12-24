@@ -20,7 +20,7 @@ graph LR
     end
 
     subgraph Backend ["Backend & APIs"]
-        WA[web-api<br/><i>Laravel 11+ / Filament Cloud API</i>]
+        WA[web-api<br/><i>ASP.NET Core Cloud API</i>]
     end
 
     FF -.->|Enforces Standards| DT
@@ -55,17 +55,15 @@ graph LR
 
 ---
 
-## 2. `web-api` — Enterprise Cloud API & Backoffice
+## 2. `web-api` — Enterprise Cloud API
 
 * **Path**: `/web-api`
-* **Technology Stack**: PHP 8.3 / 8.5, Laravel 11+ / 12+, Filament Admin Panel, SQLite / PostgreSQL / MySQL.
-* **Architecture**: Multi-tenant RESTful API and backoffice administration:
-  - Global tenant scoping (`TenantScope` via `BelongsToTenant` trait).
-  - Cross-border fiscal engine:
-    - **Italy**: SDI FatturaPA XML v1.2.x builder supporting B2B/B2G (`FPR12`/`FPA12`), Split Payment, and Reverse Charge.
-    - **Switzerland**: QR-Bill generator compliant with SIX Swiss Payment Standards v2.2, 27-digit SCOR reference calculator, and 0.05 CHF cash rounding.
-  - Treasury & Banking: ISO 20022 SEPA/Swiss `pain.001` credit transfer generation, `camt.053` bank statement parsing, Italian CBI reconciliation.
-  - Labor Compliance: D.Lgs. 66/2003 rest tracking and Swiss ArG/OLL 1 weekly work limit enforcement.
+* **Technology Stack**: C#, .NET 11, ASP.NET Core, Entity Framework Core 11, SQLite / PostgreSQL.
+* **Architecture**: Layered solution (`Domain`, `Application`, `Infrastructure`, `Api`) with a versioned `/api/v1` REST API:
+  - Tenant, company and soft-delete global query filters.
+  - MediatR command and query handlers, FluentValidation.
+  - ASP.NET Core Identity: session cookie with CSRF protection for the SPA, bearer tokens for the desktop client.
+  - The port from the legacy backend is still in progress.
 * **Core Responsibilities**:
   - Central data store, multi-tenant authentication, automated background queue processing, webhooks, and REST endpoints consumed by client applications.
 
@@ -133,7 +131,7 @@ graph LR
 | Repository | Primary Language | Framework | Target Runtime | Offline-First | Multi-Tenant | Primary Use Case |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
 | **`desktop`** | C# 13 | .NET 11, WPF | Windows 10/11 | ✅ Yes (SQLite) | ✅ Yes | Heavy ERP, high volume, local hardware, USB portability. |
-| **`web-api`** | PHP 8.3/8.5 | Laravel 11/12 | Linux / Cloud / Docker | ❌ No | ✅ Yes | Central cloud backend, multi-tenant API, queues. |
+| **`web-api`** | C# | .NET 11, ASP.NET Core | Linux / Cloud / Docker | ❌ No | ✅ Yes | Central cloud backend, multi-tenant API, queues. |
 | **`web-frontend`** | TypeScript | Angular 22 | Browser / Cloud | ✅ Demo Mode | ✅ Yes | Multi-user cloud web ERP client. |
 | **`mobile`** | Dart | Flutter 3.x | iOS & Android | ✅ Yes (Local Cache) | ✅ Yes | Mobile field operations, quick billing, rapportini. |
 | **`website`** | TypeScript / JS | Astro / Tailwind | Static Web / CDN | ✅ Yes (PWA/Static) | ❌ N/A | Public marketing, showcase, and documentation. |

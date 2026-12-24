@@ -27,7 +27,7 @@ This wiki provides high-level architectural blueprints, module breakdowns, devel
 
 2. **Decoupled Multi-Platform Coexistence**:
    - Providing native offline-first Windows desktop capabilities via .NET 11 and WPF.
-   - Delivering responsive, modern, multi-user web ERP portals powered by Laravel 11/12 and Filament / Angular.
+   - Delivering responsive, modern, multi-user web ERP portals powered by ASP.NET Core (.NET) and Angular.
    - Enabling field service mobility and on-the-go billing via cross-platform Flutter/Dart apps.
    - Maintaining high-visibility public portals and zero-build static showcase hubs.
 
@@ -53,7 +53,7 @@ graph TD
     end
 
     subgraph ServiceLayer ["Application & API Services"]
-        WA[Web API: Laravel 11/12, Filament, PHP 8.3/8.5]:::service
+        WA[Web API: ASP.NET Core / .NET 11]:::service
         MS[Message & Notification Services: Telegram / Webhooks]:::service
     end
 
@@ -74,7 +74,7 @@ graph TD
 | :--- | :--- | :--- | :--- |
 | **Desktop Client** | C# / WPF / DevExpress | .NET 11 | Rich client ERP, offline-first USB execution, hardware integrations. |
 | **Mobile App** | Dart / Flutter | Flutter 3.13+ / Dart 3.x | Field operations, digital receipt capture, technician work orders (*Rapportini*). |
-| **Web API & Admin** | PHP / Laravel / Filament | PHP 8.3/8.5, Laravel 11/12 | Multi-tenant RESTful backend, Filament admin panels, background queues. |
+| **Web API** | C# / ASP.NET Core / EF Core | .NET 11 | Multi-tenant REST backend. |
 | **Web Frontend** | Angular / TypeScript | Angular 22, NG-ZORRO | Cloud enterprise web ERP client, state management via NgRx signals. |
 | **Showcase Website** | Astro / HTML5 / Tailwind | Node 20+, Astro / Tailwind CSS | Public documentation, multilingual institutional portal (`fatturafacile.eu`). |
 | **Persistence** | SQLite / PostgreSQL / MySQL | Relational SQL | Dual persistence: Local embedded database & isolated cloud multi-tenancy. |

@@ -1,6 +1,6 @@
 # Development Workflows & CI/CD Pipelines
 
-To maintain enterprise-grade software reliability across heterogeneous codebases (.NET 11, PHP/Laravel, Angular, Flutter, Astro), **FatturaFacile** enforces standardized Git workflows, automated quality gates, and automated deployment pipelines.
+To maintain enterprise-grade software reliability across heterogeneous codebases (.NET 11, Angular, Flutter, Astro), **FatturaFacile** enforces standardized Git workflows, automated quality gates, and automated deployment pipelines.
 
 ---
 
@@ -52,8 +52,8 @@ flowchart TD
     PR[Developer Opens Pull Request] --> CI[GitHub Actions CI Triggered]
     
     subgraph QualityGates ["Automated Quality Gates"]
-        CI --> LINT[Static Analysis & Linters<br/><i>Roslynator / PHPStan / ESLint / flutter_lints</i>]
-        CI --> TEST[Unit & Integration Tests<br/><i>xUnit / Pest / Karma / Flutter Test</i>]
+        CI --> LINT[Static Analysis & Linters<br/><i>Roslynator / ESLint / flutter_lints</i>]
+        CI --> TEST[Unit & Integration Tests<br/><i>xUnit / Karma / Flutter Test</i>]
         CI --> SCAN[Security & Code Quality<br/><i>SonarCloud / Qodana / CodeQL</i>]
     end
 
@@ -70,12 +70,11 @@ flowchart TD
 1. **Compilation**: Clean build with zero warnings treated as errors.
 2. **Automated Tests**:
    - `desktop`: 100% pass rate in unit and integration test suites (`tests/FatturaFacile.Domain.Tests`, `tests/FatturaFacile.Application.Tests`).
-   - `web-api`: Full execution of `php artisan test --compact` including pest and PHPUnit suites.
+   - `web-api`: xUnit unit and integration tests with a coverage gate of 90% (line and branch).
    - `web-frontend`: Angular unit test suites passing via Karma/Jasmine.
    - `mobile`: `flutter test` passing with clean widget and unit tests.
 3. **Static Analysis & Code Quality**:
-   - Roslynator & `.editorconfig` rules enforced in .NET solutions.
-   - PHPStan (Level 8+) and Laravel Pint styling in `web-api`.
+   - Roslynator & `.editorconfig` rules enforced in .NET solutions, including `web-api`.
    - ESLint and Prettier compliance in frontend and website repos.
    - JetBrains **Qodana** and **SonarCloud** quality analysis gates.
 4. **Dependency Auditing**: Dependabot security scans must report zero high/critical vulnerabilities.
@@ -95,15 +94,13 @@ flowchart TD
   6. Execute JetBrains Qodana and SonarCloud analysis.
   7. On version tags: Build self-contained single-file executables, generate InnoSetup installer artifacts, and publish to GitHub Releases.
 
-### 2. `web-api` (Laravel / PHP)
-* **Trigger**: Push to `main` or pull request affecting `/web-api/**`.
+### 2. `web-api` (.NET)
+* **Trigger**: push or pull request on `main` / `dev`.
 * **Workflow Steps**:
-  1. Provision PHP 8.3 / 8.5 with required extensions (`bcmath`, `curl`, `mbstring`, `pdo_sqlite`, `xml`).
-  2. Install Composer dependencies with `--prefer-dist --optimize-autoloader`.
-  3. Prepare `.env.testing` configuration and generate encryption keys.
-  4. Run database migrations on ephemeral SQLite database.
-  5. Execute automated test suites (`php artisan test`).
-  6. Deploy preview containers or trigger cloud deployment webhooks upon merging into `main`.
+  1. Set up the .NET 11 SDK.
+  2. Build `FatturaFacile.Api.slnx` (warnings treated as errors) and check formatting.
+  3. Run unit and integration tests with the coverage gate.
+  4. Pack the NuGet packages and smoke test the API against PostgreSQL.
 
 ### 3. `web-frontend` (Angular 22)
 * **Trigger**: Push to `main` or pull request affecting `/web-frontend/**`.
